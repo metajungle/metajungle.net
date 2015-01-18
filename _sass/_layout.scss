@@ -230,7 +230,7 @@
 }
 
 .post-title {
-    font-size: 24px;
+    font-size: 26px;
     letter-spacing: -1px;
     line-height: 1;
 
@@ -248,7 +248,7 @@
         font-size: 24px;
 
         @include media-query($on-laptop) {
-            font-size: 28px;
+            font-size: 24px;
         }
     }
 
@@ -256,7 +256,7 @@
         font-size: 20px;
 
         @include media-query($on-laptop) {
-            font-size: 22px;
+            font-size: 20px;
         }
     }
 
@@ -264,7 +264,7 @@
         font-size: 16px;
 
         @include media-query($on-laptop) {
-            font-size: 18px;
+            font-size: 16px;
         }
     }
 }
@@ -301,23 +301,23 @@
      }
 }
 
-@media screen and (max-width: 979px) {
+@media screen and (max-width: 1012px) {
 
-  /* fill up the screen */
-  #main {
-    width: auto;
-  }
+    /* fill up the screen */
+    #main {
+        width: auto;
+    }
   
-  /* avoid floating and fill up the screen */
-  #articles {
-    width: auto;
-    float: none;
-  }
+    /* avoid floating and fill up the screen */
+    #articles {
+        width: auto;
+        float: none;
+    }
   
-  /* avoid floating and fill up the screen */
-  aside.sidebar {
-    float: none;
-    width: auto;
-  }
+    /* avoid floating and fill up the screen */
+    aside.sidebar {
+        float: none;
+        width: auto;
+    }
 
 }
