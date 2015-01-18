@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+  {% include head.html %}
+
+  <body>
+
+    {% include header.html %}
+
+    <div id="main">
+        <section id="articles">
+            {{ content }}
+        </section>
+        <aside class="sidebar">
+            <p>This is a metajungle, brought to you by <a href="/about/">Jakob Henriksson</a></p>
+            <p>
+                <a href="http://twitter.com/metajungle">@metajungle</a>
+            </p>
+            <p class="rss-subscribe">Subscribe <a href="{{ "/feed.xml" | prepend: site.baseurl }}">via RSS</a></p>
+        </aside>
+    </div>
+    
+    {% include footer.html %}
+
+  </body>
+
+</html>

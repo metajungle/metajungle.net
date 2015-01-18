@@ -1,0 +1,29 @@
+---
+layout: default
+---
+
+<div class="home">
+
+  <ul class="post-list">
+    {% for post in site.posts limit:5 %}
+      <li>
+        <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
+
+        <h2>
+            {% if post.link %}
+                <a class="post-link" href="{{ post.link }}">{% if post.link %}&#8594;{% else %}&#9734;{% endif %} {{ post.title }}</a>
+            {% else %}
+                <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{% if post.link %}&#8594;{% else %}&#9734;{% endif %} {{ post.title }}</a>
+            {% endif %}
+        </h2>
+        
+        {{ post.excerpt }}
+        
+        {% if post.link %}
+        <a href="{{ post.url | prepend: site.baseurl }}">&#8618;</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+
+</div>

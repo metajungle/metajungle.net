@@ -1,0 +1,34 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xml:lang="en"
+      xml:base="http://metajungle.net">
+  <title>{{ site.title | xml_escape }}</title>
+  <link href="{{ site.url }}/atom.xml" rel="self"/>
+  <updated>{{ site.time | date_to_rfc822 }}</updated>
+  <id>{{ site.url }}/atom.xml</id>
+  {% for post in site.posts limit:10 %}
+  <entry>
+    <title>{% if post.link %}&#8594;{% else %}&#9734;{% endif %} {{ post.title }}</title>
+    <author><name>Jakob Henriksson</name></author>
+    {% if post.link %}
+    <link href="{{ post.link }}"/>
+    {% else %}
+    <link href="{{ post.url | prepend: site.baseurl | prepend: site.url }}"/>
+    {% endif %}
+    <updated>{{ post.date | date_to_xmlschema }}</updated>
+    <id>{{ post.url | prepend: site.baseurl | prepend: site.url }}</id>
+    <content type="html">
+      <![CDATA[
+      {{ post.content }}
+      {% if post.link %}
+      <p><a href="{{ post.url | prepend: site.baseurl | prepend: site.url }}" 
+         title="Permanent link to {{ post.title }}">&#8734;</a></p>
+      {% endif %}
+      ]]>
+    </content>
+  </entry>
+  {% endfor %}
+</feed>
