@@ -18,7 +18,7 @@ layout: null
             {{ post.content | xml_escape }}
             {% if post.link %}
             <p><a href="{{ post.url | prepend: site.baseurl | prepend: site.url }}" 
-               title="Permanent link to {{ post.title }}">&#8734;</a></p>
+               title="Permanent link to {{ post.title }}">&#8618;</a></p>
             {% endif %}
         </description>
         <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>

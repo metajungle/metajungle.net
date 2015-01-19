@@ -178,7 +178,7 @@ Putting all this together we can now do the following:
 
 The result of all this is that we have automated the extraction of information from a MySQL database and performed data processing using a Web service with a few simple shell commands. 
 
-There is so much more that can be done, but this hopefully has given an indication of the power of knowing some simple commands, and really how easy it is to be more productive using the shell and the command line. 
+There is so much more that can be done, but this has hopefully given an indication of the power of knowing some simple commands, and really how easy it is to be more productive using the shell and the command line. 
 
 [^1]: Most recently I've used the 13" MacBook Pro, which is a great choice for a lot of situations. 
 [^2]: It is also very useful to know a text editor that can be run in the shell, rather than needing a windowing server to display the interface. This is in particular useful in cloud infrastructures and in any kind of remote login scenario where this might be the only option. My current recommendation is [Vim][ref-vim]. 
