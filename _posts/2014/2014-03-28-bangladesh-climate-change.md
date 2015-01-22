@@ -1,5 +1,5 @@
 ---
-layout: link
+layout: post
 title: "Bangladesh Confronts Climate Change"
 date: 2014-03-28 20:00:00
 categories: link

@@ -1,5 +1,5 @@
 ---
-layout: link
+layout: post
 title: "Frameworks vs. Libraries"
 date: 2013-06-16 20:00:00
 categories: link

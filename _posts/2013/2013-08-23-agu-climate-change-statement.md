@@ -1,5 +1,5 @@
 ---
-layout: link
+layout: post
 title: "AGU: Human-induced climate change requires urgent action"
 date: 2013-08-23 20:00:00
 categories: link

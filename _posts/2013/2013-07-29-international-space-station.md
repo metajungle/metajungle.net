@@ -1,5 +1,5 @@
 ---
-layout: link
+layout: post
 title: "Why do we have an International Space Station?"
 date: 2013-07-29 20:00:00
 categories: link

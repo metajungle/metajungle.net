@@ -1,5 +1,5 @@
 ---
-layout: link
+layout: post
 title: "Open by design: How Healthcare.gov is being built"
 date: 2013-06-22 20:00:00
 categories: link

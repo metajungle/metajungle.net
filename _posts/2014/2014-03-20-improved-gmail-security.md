@@ -1,5 +1,5 @@
 ---
-layout: link
+layout: post
 title: "Improved Gmail Security"
 date: 2014-03-20 20:00:00
 categories: link

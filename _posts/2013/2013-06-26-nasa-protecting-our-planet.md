@@ -1,5 +1,5 @@
 ---
-layout: link
+layout: post
 title: "Protecting Planet Earth"
 date: 2013-06-26 20:00:00
 categories: link

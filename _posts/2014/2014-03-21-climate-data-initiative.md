@@ -1,5 +1,5 @@
 ---
-layout: link
+layout: post
 title: "Climate Data Initiative"
 date: 2014-03-21 20:00:00
 categories: link

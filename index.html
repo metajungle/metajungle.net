@@ -11,19 +11,22 @@ layout: default
 
         <h2>
             {% if post.link %}
-                <a class="post-link" href="{{ post.link }}">{% if post.link %}&#8594;{% else %}&#9734;{% endif %} {{ post.title }}</a>
+            <a class="post-link" href="{{ post.link }}">{% if post.link %}&#8594;{% else %}&#9734;{% endif %} {{ post.title }}</a>
             {% else %}
-                <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{% if post.link %}&#8594;{% else %}&#9734;{% endif %} {{ post.title }}</a>
+            <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{% if post.link %}&#8594;{% else %}&#9734;{% endif %} {{ post.title }}</a>
             {% endif %}
         </h2>
         
-        {{ post.excerpt }}
+        {{ post.content }}
         
-        {% if post.link %}
-        <a href="{{ post.url | prepend: site.baseurl }}">&#8618;</a>
-        {% endif %}
       </li>
     {% endfor %}
   </ul>
+  
+  {% if site.posts.size > 5 %}
+  <p>
+      <a href="/archive/">View older posts</a>
+  </p>
+  {% endif %}
 
 </div>

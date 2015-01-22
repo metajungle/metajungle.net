@@ -1,5 +1,5 @@
 ---
-layout: link
+layout: post
 title: "ACLU Comment on Bradley Manning Sentence"
 date: 2013-08-21 20:00:00
 categories: link

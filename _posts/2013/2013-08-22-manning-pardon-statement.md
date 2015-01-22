@@ -1,5 +1,5 @@
 ---
-layout: link
+layout: post
 title: "Bradley Manning Statement after Sentence"
 date: 2013-08-22 20:00:00
 categories: link

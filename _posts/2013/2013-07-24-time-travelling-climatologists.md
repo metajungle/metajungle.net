@@ -1,5 +1,5 @@
 ---
-layout: link
+layout: post
 title: "There are no time-travelling climatologists"
 date: 2013-07-24 20:00:00
 categories: link

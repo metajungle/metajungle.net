@@ -1,5 +1,5 @@
 ---
-layout: link
+layout: post
 title: "Climate Modeling"
 date: 2014-03-29 20:00:00
 categories: link

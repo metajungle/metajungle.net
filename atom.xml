@@ -21,7 +21,7 @@ layout: null
       {{ post.content }}
       {% if post.link %}
       <p><a href="{{ post.url | prepend: site.baseurl | prepend: site.url }}" 
-         title="Permanent link to {{ post.title }}">&#8618;</a></p>
+         title="Permanent link to {{ post.title }}">&#8734; Permalink</a></p>
       {% endif %}
       ]]>
     </content>

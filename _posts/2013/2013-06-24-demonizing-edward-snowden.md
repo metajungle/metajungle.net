@@ -1,5 +1,5 @@
 ---
-layout: link
+layout: post
 title: "Demonizing Edward Snowden: Which Side Are You On?"
 date: 2013-06-24 20:00:00
 categories: link

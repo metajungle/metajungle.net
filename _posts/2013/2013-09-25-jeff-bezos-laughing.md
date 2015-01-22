@@ -1,5 +1,5 @@
 ---
-layout: link
+layout: post
 title: "Jeff Bezos, Laughing"
 date: 2013-09-25 20:00:00
 categories: link
