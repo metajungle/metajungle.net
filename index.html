@@ -4,29 +4,33 @@ layout: default
 
 <div class="home">
 
-  <ul class="post-list">
-    {% for post in site.posts limit:5 %}
-      <li>
-        <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
-
-        <h2>
-            {% if post.link %}
-            <a class="post-link" href="{{ post.link }}">{% if post.link %}&#8594;{% endif %} {{ post.title }}</a>
-            {% else %}
-            <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{% if post.link %}&#8594;{% endif %} {{ post.title }}</a>
-            {% endif %}
-        </h2>
+    <ul class="post-list">
+        {% for post in site.posts limit:5 %}
+        <li>
+            <header class="post-header">
+                
+                <h1 class="post-title">
+                    {% if post.link %}
+                    <a class="post-link" href="{{ post.link }}">{% if post.link %}&#8594;{% endif %} {{ post.title }}</a>
+                    {% else %}
+                    <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{% if post.link %}&#8594;{% endif %} {{ post.title }}</a>
+                    {% endif %}
+                </h1>
         
-        {{ post.content }}
+                <p class="post-meta">{{ post.date | date: "%b %-d, %Y" }}{% if post.author %} • {{ post.author }}{% endif %}{% if post.meta %} • {{ post.meta }}{% endif %}</p>
+                
+            </header>
         
-      </li>
-    {% endfor %}
-  </ul>
+            {{ post.content }}
+        
+        </li>
+        {% endfor %}
+    </ul>
   
-  {% if site.posts.size > 5 %}
-  <p>
-      <a href="/archive/">View older posts</a>
-  </p>
-  {% endif %}
+    {% if site.posts.size > 5 %}
+    <p>
+        <a href="/archive/">View older posts</a>
+    </p>
+    {% endif %}
 
 </div>
