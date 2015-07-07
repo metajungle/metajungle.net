@@ -329,23 +329,26 @@ article.frontpage {
     clear: both;
 }
 
-aside.sidebar {
-    float: right;
-    width: 200px;
-    background-color: $color-grey-light;
-    border: 1px solid $color-grey-lighter;
-    margin: 20px auto 5px auto;
-    min-height: 80px;
-    padding: 5px 10px 0px 10px;
-}
+aside {
+    
+    &.sidebar {
+        float: right;
+        width: 200px;
+        background-color: $color-grey-light;
+        border: 1px solid $color-grey-lighter;
+        margin: 0px auto 5px auto;
+        min-height: 80px;
+        padding: 5px 10px 0px 10px;
+    }
 
-aside.note {
-    background: $color-grey-light;
-    border: 2px solid $color-grey;
-    padding: 0.3em 1em;
-    margin: 15px 0px;
-    border-radius: 3px;
-    color: #000;
+    &.note {
+        background: $color-grey-light;
+        border: 2px solid $color-grey;
+        padding: 0.3em 1em;
+        margin: 15px 0px;
+        border-radius: 3px;
+        color: #000;
+    }
 }
 
 hr {

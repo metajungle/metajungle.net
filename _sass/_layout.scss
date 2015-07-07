@@ -186,8 +186,8 @@
 }
 
 .post-list {
-    margin-top: 20px;
-    margin-left: 0;
+    margin-top: 0px;
+    margin-left: 0px;
     list-style: none;
 
     > li {
@@ -251,6 +251,10 @@
         @include media-query($on-laptop) {
             font-size: 24px;
         }
+    }
+    
+    > h2:first-child {
+        margin-top: 0px;
     }
 
     h3 {

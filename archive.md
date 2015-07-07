@@ -6,7 +6,7 @@ permalink: /archive/
 
 <div class="home">
 
-    <p>This is an archive of everything!</p>
+    <p>An archive of everything!</p>
 
     <ul class="archive-list">
         {% for post in site.posts %}
