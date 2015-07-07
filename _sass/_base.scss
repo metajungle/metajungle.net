@@ -46,8 +46,8 @@ img {
 }
 
 img.twitter {
-  width: 32px;
-  height: 32px;
+    width: 32px;
+    height: 32px;
 }
 
 
@@ -91,7 +91,7 @@ h1.title {
   margin-top: 0;
   padding-top: 17px;
   border-top: none;
-  color: #000000;
+  color: $color-white;
 }
 
 h2 {
@@ -121,8 +121,8 @@ a {
  * Blockquotes
  */
 blockquote {
-    color: $grey-color;
-    border-left: 10px solid $grey-color-light;
+    color: $color-grey;
+    border-left: 10px solid $color-grey-light;
     padding-left: $spacing-unit / 2;
     font-size: 18px;
     letter-spacing: -1px;
@@ -141,7 +141,7 @@ blockquote {
 pre,
 code {
     font-size: 15px;
-    border: 1px solid $grey-color-light;
+    border: 1px solid $color-grey-light;
     border-radius: 3px;
     background-color: #eef;
 }
@@ -197,6 +197,20 @@ pre {
     }
 }
 
+/**
+ * RSS
+ */
+
+.rss-subscribe {
+    #{$a-tags} {
+        color: $color-grey-dark;
+        text-decoration: none;
+    } 
+
+    #{$a-tags-hover} {
+        color: $color-grey-dark;
+    } 
+}
 
 
 /**
@@ -211,13 +225,48 @@ pre {
         vertical-align: middle;
 
         path {
-            fill: $grey-color;
+            fill: $color-grey;
         }
     }
 }
 
+.fontello {
+    font-family: "fontello";
+    font-style: normal;
+    font-weight: normal;
+    speak: none;
+ 
+    display: inline-block;
+    text-decoration: inherit;
+    width: 1em;
+    margin-right: .2em;
+    text-align: center;
+    /* opacity: .8; */
+ 
+    /* For safety - reset parent styles, that can break glyph codes*/
+    font-variant: normal;
+    text-transform: none;
+ 
+    /* fix buttons height, for twitter bootstrap */
+    line-height: 1em;
+ 
+    /* Animation center compensation - margins should be symmetric */
+    /* remove if not needed */
+    margin-left: .2em;
+ 
+    /* You can be more comfortable with increased icons size */
+    /* font-size: 120%; */
+ 
+    /* Font smoothing. That was taken from TWBS */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+ 
+    /* Uncomment for 3D effect */
+    /* text-shadow: 1px 1px 1px rgba(127, 127, 127, 0.3); */
+}
+
 /**
- * Content speific
+ * Content specific
  */
 
 #header {
@@ -225,33 +274,43 @@ pre {
 }
 
 #menu {
-  /*min-height: 10px;*/
-  line-height: 1.2em;
-  /*padding: 5px 10px 5px 40px;*/
-  margin: 0px;
-  padding-bottom: 10px;
-  color: #000;
+    /*min-height: 10px;*/
+    line-height: 1.2em;
+    /*padding: 5px 10px 5px 40px;*/
+    margin: 0px;
+    padding-bottom: 10px;
+    color: #000;
+    
+    #{$a-tags} {
+        color: $color-white;
+        text-decoration: none;
+    } 
+
+    #{$a-tags-hover} {
+        color: $color-grey-lighter;
+    } 
+    
 }
 
 #main {
-  width: 940px;
-  clear: both;
-  padding: 0px 40px;
-  margin-top: 20px;
-  min-height: 100px;
-  overflow: hidden;
+    width: 940px;
+    clear: both;
+    padding: 0px 40px;
+    margin-top: 20px;
+    min-height: 100px;
+    overflow: hidden;
 }
 
 #logo {
-  float: left;
-  width: 80px;
-  margin-right: 20px;
-  border: 1px solid #000;
-  border-radius: 10px 10px 0px 0px;
+    float: left;
+    width: 80px;
+    margin-right: 20px;
+    border: 1px solid #000;
+    border-radius: 10px 10px 0px 0px;
 }
 
 article img {
-  width: 100%;
+    width: 100%;
 }
 
 article.frontpage {
@@ -273,16 +332,16 @@ article.frontpage {
 aside.sidebar {
     float: right;
     width: 200px;
-    background-color: $grey-color-light;
-    border: 1px solid $grey-color-lighter;
+    background-color: $color-grey-light;
+    border: 1px solid $color-grey-lighter;
     margin: 20px auto 5px auto;
     min-height: 80px;
     padding: 5px 10px 0px 10px;
 }
 
 aside.note {
-    background: $grey-color-light;
-    border: 2px solid $grey-color;
+    background: $color-grey-light;
+    border: 2px solid $color-grey;
     padding: 0.3em 1em;
     margin: 15px 0px;
     border-radius: 3px;
@@ -299,15 +358,15 @@ hr {
 .footnotes {
     margin-top: 40px;
     padding-top: 20px;
-    border-top: 1px solid $grey-color-light;
+    border-top: 1px solid $color-grey-light;
     font-size: 0.9em;
 }
 
 footer {
     clear: both;
     font-size: 0.9em;
-    border-top: 1px solid $grey-color-light;
-    color: $grey-color;
+    border-top: 1px solid $color-grey-light;
+    color: $color-grey;
     margin: 40px auto;
     margin-left: 40px;
     margin-right: 40px;
@@ -316,7 +375,7 @@ footer {
 }
 
 div.clearer {
-  clear: left;
-  line-height: 0;
-  height: 0;
+    clear: left;
+    line-height: 0;
+    height: 0;
 }
