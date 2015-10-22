@@ -2,5 +2,5 @@
 
 To deploy: 
 
-	> git push deploy master 
+	$ git push deploy master 
 

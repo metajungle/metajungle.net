@@ -17,7 +17,20 @@ layout: default
                     {% endif %}
                 </h1>
         
-                <p class="post-meta">{{ post.date | date: "%b %-d, %Y" }}{% if post.author %} • {{ post.author }}{% endif %}{% if post.meta %} • {{ post.meta }}{% endif %}</p>
+                <p class="post-meta">
+                    {{ post.date | date: "%b %-d, %Y" }}
+                    {% if post.author %} 
+                    &middot; {{ post.author }}
+                    {% endif %}
+                    {% if post.meta %} 
+                    &middot; {{ post.meta }}
+                    {% endif %}
+                    
+                    {% if post.link %}
+                    &middot; 
+                    <a href="{{ post.url | prepend: site.baseurl }}">&#x221e;</a>
+                    {% endif %}
+                </p>
                 
             </header>
         
