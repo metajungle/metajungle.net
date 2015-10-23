@@ -2,12 +2,9 @@
  * Site header
  */
 .site-header {
-    border-bottom: 1px solid $color-grey-lighter;
-
     background-color: $color-grey-dark;
-    //background-color: $color-grey-light;
     line-height: 1.2em;
-    padding: 5px 10px 10px 40px;
+    padding: 10px 10px 10px 40px;
     margin: 0px;
     color: #000;
     
@@ -17,6 +14,10 @@
 
     // Positioning context for the mobile navigation icon
     position: relative;
+    
+    .separator {
+        color: $color-grey;
+    }
 }
 
 .site-title {
