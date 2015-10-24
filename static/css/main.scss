@@ -20,9 +20,11 @@ $color-black: #000000;
 
 $color-grey: #828282;
 $color-grey-light: lighten($color-grey, 40%);
-$color-grey-lighter: #c0c0c0; 
-//$color-grey-dark:  darken($color-grey, 25%);
 $color-grey-dark: #333333;
+
+$color-grey-lighter: lighten($color-grey, 15%);
+//$color-grey-lighter: #c0c0c0; 
+//$color-grey-dark:  darken($color-grey, 25%);
 
 // Width of the content area
 $content-width: 800px;

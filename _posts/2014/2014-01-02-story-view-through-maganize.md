@@ -36,7 +36,7 @@ In one of these meetings I was sitting on the floor and didn't pay too much atte
 
 Yes, there was a picture of tennis players, but they stopped interesting me. Instead I looked beyond the players and well into the stands in the blurry background. There, on a single row, sat most of my family! 
 
-<img src="/static/images/posts/maganize-picture.jpg" title="The SportStar, published by The Hindu, 27 April 1996" />
+<img src="/static/images/posts/story-view-through-maganize/maganize-picture.jpg" title="The SportStar, published by The Hindu, 27 April 1996" />
 
 I always thought it was an interesting incident. My family was miles and miles away, at best we only communicated via written letter once in a while. As I'm sitting in southern India in a remote hill station at a boarding school, I see my family through a view in a magazine.[^ref-fn-davis-cup-game]
 

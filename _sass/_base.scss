@@ -115,7 +115,12 @@ a {
     }
 }
 
-
+/**
+ * Table
+ */
+table {
+    margin-bottom: 10px;
+}
 
 /**
  * Blockquotes
@@ -282,12 +287,13 @@ pre {
     margin: 0px;
     
     #{$a-tags} {
-        color: $color-black;
+        color: $color-grey-dark;
         text-decoration: none;
     } 
 
     #{$a-tags-hover} {
-        color: $color-grey-lighter;
+        color: $color-black;
+        text-decoration: underline;
     } 
     
 }
@@ -353,7 +359,7 @@ aside {
 
 hr {
     height: 24px; 
-    background: url('/images/site/paragraph-separator.png') no-repeat 50% 50%; 
+    background: url('/static/images/site/paragraph-separator.png') no-repeat 50% 50%; 
     margin: 1em 0; 
     border: 0;
 }
