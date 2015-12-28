@@ -8,38 +8,57 @@ permalink: /notes/
 
 Create a branch: 
 
-    git checkout -b [branch]
+    $ git checkout -b [branch]
 
 Push local branch to remote and track it: 
 
-    git push -u origin [branch] 
+    $ git push -u origin [branch] 
 
 Delete local branch:
 
-    git branch -D [branch]
+    $ git branch -D [branch]
 
 Delete remote branch: 
 
-    git push origin --delete [branch]
+    $ git push origin --delete [branch]
 
 Create and push an annotated tag: 
 
-    git tag -a v1.0.0 -m 'version 1.0.0'
-    git push origin v1.0.0 
+    $ git tag -a v1.0.0 -m 'version 1.0.0'
+    $ git push origin v1.0.0 
 
 Remove a file from the index without deleting it from the working tree: 
 
-    git rm --cached [file]
+    $ git rm --cached [file]
+
+## Python
+
+Create virtual environment with Python3: 
+
+    $ mkvirtualenv -p python3 my-virtualenv
+
+## Docker 
+
+Setup Docker configuration variables: 
+
+    $ eval "$(docker-machine env default)"
+
+## Nginx 
+
+Stop and start Nginx on Mac OS X (installed via `brew`): 
+
+    $ sudo nginx -s stop 
+    $ sudo nginx 
 
 ## Unix commands
 
 Create a directory hierarchy:
 
-    mkdir -p project/{documents/{admin,reports},design,slides}
+    $ mkdir -p project/{documents/{admin,reports},design,slides}
 
 Find files recursively and execute a command on each file:
 
-    find . -name "*.pyc" -exec git rm -f {} \;
+    $ find . -name "*.pyc" -exec git rm -f {} \;
 
 ## Useful Postgres meta-commands
 

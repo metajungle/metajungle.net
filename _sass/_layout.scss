@@ -203,7 +203,7 @@
 
 .post-link {
     display: block;
-    font-size: 24px;
+    /* font-size: 24px; */ 
 }
 
 .archive-list {
@@ -232,7 +232,7 @@
 }
 
 .post-title {
-    font-size: 26px;
+    /* font-size: 26px; */ 
     letter-spacing: -1px;
     line-height: 1;
 
@@ -247,7 +247,7 @@
     margin-bottom: $spacing-unit;
 
     h2 {
-        font-size: 24px;
+        /* font-size: 24px; */ 
 
         @include media-query($on-laptop) {
             font-size: 24px;

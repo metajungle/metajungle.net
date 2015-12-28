@@ -17,7 +17,7 @@ body {
     font-family: $base-font-family;
     font-size: $base-font-size;
     line-height: $base-line-height;
-    font-weight: 300;
+    /* font-weight: 300; */ 
     color: $text-color;
     background-color: $background-color;
     -webkit-text-size-adjust: 100%;
@@ -35,6 +35,19 @@ ul, ol, dl, figure,
     margin-bottom: $spacing-unit / 3;
 }
 
+p {
+    /*
+    -ms-word-break: break-all;
+        word-break: break-all;
+
+        // Non standard for webkit
+        word-break: break-word;
+
+   -webkit-hyphens: auto;
+      -moz-hyphens: auto;
+           hyphens: auto;
+    */
+}
 
 
 /**
@@ -84,17 +97,22 @@ li {
  * Headings
  */
 h1, h2, h3, h4, h5, h6 {
-    font-weight: 300;
+    /* font-weight: 300; */
 }
 
-h1.title {
-  margin-top: 0;
-  padding-top: 17px;
-  border-top: none;
-  color: $color-white;
+h1 {
+    font-size: 1.6em;
+    
+    &.title {
+        margin-top: 0;
+        padding-top: 17px;
+        border-top: none;
+        color: $color-white;
+    }
 }
 
 h2 {
+    font-size: 1.3em; 
     margin-top: $spacing-unit - 10;
 }
 
@@ -301,7 +319,8 @@ pre {
 #main {
     width: 940px;
     clear: both;
-    padding: 0px 40px;
+    margin: 0px 40px;
+    padding: 0px 0px;
     margin-top: 20px;
     min-height: 100px;
     overflow: hidden;
