@@ -106,7 +106,7 @@ I can now run my existing playbooks against EC2:
 
     $ ansible-playbook -i ec2-augment.py mysql-servers.yml 
 
-I have put the current version of the script on [GitHub.com as a Gist][ref-gist]. 
+I've published the current version of the script as a [Gist][ref-gist]. 
 
 [ref-ansible]: http://ansible.com "Ansible"
 [ref-software-technology-2015]: http://metajungle.net/2015/12/software-technology-2015/#ansible "Software Technology (2015)"
