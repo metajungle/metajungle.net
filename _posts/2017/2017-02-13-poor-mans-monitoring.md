@@ -13,9 +13,9 @@ A compromise between a service you can pay for and a completely custom solution 
 
 At least this gives you something to look at with clear color-coded indications if something is wrong with your services. 
 
-However, you may want to be notified if something goes down, so how do you accomplish that? Luckily, HAProxy can export this list as CSV using an HTTP endpoint. So if you wanted to you could just hit that endpoint, "grep" the result for "DOWN" and send a push notification to your phone for each match using something like [Pushover](/2015/10/push-notifications-for-developers/). 
+However, you may want to be notified if something goes down, so how do you accomplish that? Luckily, HAProxy can export this list as CSV using an HTTP endpoint (`/;csv`). So if you wanted to you could just `curl` that endpoint, `grep` the result for "DOWN" and send a push notification to your phone for each match using something like [Pushover](/2015/10/push-notifications-for-developers/). 
 
-Here is an example HAProxy configuration for this (file: `/etc/haproxy/haproxy.cfg`): 
+Here is an example HAProxy configuration for this setup (file: `/etc/haproxy/haproxy.cfg`): 
 
     global
         log 127.0.0.1 local0 notice
@@ -60,7 +60,9 @@ Here is an example HAProxy configuration for this (file: `/etc/haproxy/haproxy.c
         stats uri /
         stats hide-version
 
-Of course, you want to install and configure HAProxy using [Ansible][ref-ansible]. And if you get creative you can be smart about which hosts from your Ansible inventory to include to be monitored, and how to categorize the service in HAProxy to better understand what is down when something goes wrong. 
+Of course, you want to install and configure HAProxy using [Ansible][ref-ansible]. And if you get creative you can be smart about which hosts from your Ansible inventory to include to be monitored, and how to categorize the services in HAProxy to better understand what is down when something goes wrong. 
+
+The key to this particular configuration is the `httpchk` option which uses a custom endpoint (`/health_check/`) that needs to be implemented by the services being monitored. As long as the services returns a valid HTTP 200 response for this endpoint, everything will look good. The implementation of this endpoint can be as simple as to immediately return a response, or exercise the service is some way, for example by querying any configured databases. 
 
 What's your poor man's web service monitoring setup? 
 
