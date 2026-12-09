@@ -1,0 +1,48 @@
+@use "sass:color";
+@use "sass:math";
+
+// Our variables
+$base-font-family: 'Avenir Next', 'HelveticaNeue-Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+// $base-font-size: 17px;
+$base-font-size: 1.125em;
+$small-font-size: $base-font-size * 0.875;
+$base-line-height: 1.5;
+
+$spacing-unit: 30px;
+
+$text-color: #111;
+$background-color: #fdfdfd;
+$brand-color: #2a7ae2;
+
+$color-white: #ffffff;
+$color-black: #000000;
+
+$color-grey: #828282;
+$color-grey-light: color.adjust($color-grey, $lightness: 40%);
+$color-grey-dark: #333333;
+
+$color-grey-lighter: color.adjust($color-grey, $lightness: 15%);
+//$color-grey-lighter: #c0c0c0; 
+//$color-grey-dark:  color.adjust($color-grey, $lightness: -25%);
+
+// Width of the content area
+$content-width: 800px;
+
+$on-palm: 600px;
+$on-laptop: 800px;
+
+$a-tags: 'a, a:active, a:hover, a:visited';
+$a-tags-hover: 'a:active, a:hover';
+
+// Using media queries with like this:
+// @include media-query($on-palm) {
+//     .wrapper {
+//         padding-right: math.div($spacing-unit, 2);
+//         padding-left: math.div($spacing-unit, 2);
+//     }
+// }
+@mixin media-query($device) {
+    @media screen and (max-width: $device) {
+        @content;
+    }
+}

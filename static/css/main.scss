@@ -3,67 +3,9 @@
 ---
 @charset "utf-8";
 
-// Our variables
-$base-font-family: 'Avenir Next', 'HelveticaNeue-Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-// $base-font-size: 17px;
-$base-font-size: 1.125em;
-$small-font-size: $base-font-size * 0.875;
-$base-line-height: 1.5;
-
-$spacing-unit: 30px;
-
-$text-color: #111;
-$background-color: #fdfdfd;
-$brand-color: #2a7ae2;
-
-$color-white: #ffffff;
-$color-black: #000000;
-
-$color-grey: #828282;
-$color-grey-light: lighten($color-grey, 40%);
-$color-grey-dark: #333333;
-
-$color-grey-lighter: lighten($color-grey, 15%);
-//$color-grey-lighter: #c0c0c0; 
-//$color-grey-dark:  darken($color-grey, 25%);
-
-// Width of the content area
-$content-width: 800px;
-
-$on-palm: 600px;
-$on-laptop: 800px;
-
-$a-tags: 'a, a:active, a:hover, a:visited';
-$a-tags-hover: 'a:active, a:hover';
-
-// Using media queries with like this:
-// @include media-query($on-palm) {
-//     .wrapper {
-//         padding-right: $spacing-unit / 2;
-//         padding-left: $spacing-unit / 2;
-//     }
-// }
-@mixin media-query($device) {
-    @media screen and (max-width: $device) {
-        @content;
-    }
-}
-
-@font-face {
-    font-family: 'fontello';
-    src: url('/static/font/fontello.eot?49278439');
-    src: url('/static/font/fontello.eot?49278439#iefix') format('embedded-opentype'),
-         url('/static/font/fontello.woff?49278439') format('woff'),
-         url('/static/font/fontello.ttf?49278439') format('truetype'),
-         url('/static/font/fontello.svg?49278439#fontello') format('svg');
-    font-weight: normal;
-    font-style: normal;
-}
-
-// Import partials from `sass_dir` (defaults to `_sass`)
-@import
-        "base",
-        "layout",
-        "syntax-highlighting", 
-        "bigfoot-number"
-;
+// Load partials from `sass_dir` (defaults to `_sass`)
+@use "fonts";
+@use "base";
+@use "layout";
+@use "syntax-highlighting";
+@use "bigfoot-number";
