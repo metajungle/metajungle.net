@@ -1,6 +1,4 @@
-# Metajungle Blog
+# Metajungle
 
-To deploy: 
-
-	$ git push deploy master 
+Push to main to deploy.
 
