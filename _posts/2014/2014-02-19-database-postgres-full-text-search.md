@@ -265,7 +265,7 @@ Full text search is not difficult and it is built right into Postgres, so there 
 [ref-postgres-search-types]: http://www.postgresql.org/docs/9.3/static/datatype-textsearch.html "Text Search Types"
 [ref-postgres-textsearch-indexes]: http://www.postgresql.org/docs/9.3/static/textsearch-indexes.html "GiST and GIN Index Types"
 [ref-postgres-index-trigger]: http://www.postgresql.org/docs/9.3/static/textsearch-features.html#TEXTSEARCH-UPDATE-TRIGGERS "Triggers for Automatic Updates"
-[ref-metajungle-postgres-intro]: /2013/6/database-postgres/ "An introduction to Postgres"
+[ref-metajungle-postgres-intro]: {% post_url 2013/2013-06-21-database-postgres %} "An introduction to Postgres"
 [ref-wp-regex]: http://en.wikipedia.org/wiki/Regular_expressions "WikiPedia: Regular Expressions"
 [ref-enron-scandal]: https://en.wikipedia.org/wiki/Enron_scandal "Enron scandal"
 [ref-enron-dataset]: http://www.cs.cmu.edu/~enron/ "Enron Email Dataset"

@@ -13,7 +13,7 @@ A compromise between a service you can pay for and a completely custom solution 
 
 At least this gives you something to look at with clear color-coded indications if something is wrong with your services. 
 
-However, you may want to be notified if something goes down, so how do you accomplish that? Luckily, HAProxy can export this list as CSV using an HTTP endpoint (`/;csv`). So if you wanted to you could just `curl` that endpoint, `grep` the result for "DOWN" and send a push notification to your phone for each match using something like [Pushover](/2015/10/push-notifications-for-developers/). 
+However, you may want to be notified if something goes down, so how do you accomplish that? Luckily, HAProxy can export this list as CSV using an HTTP endpoint (`/;csv`). So if you wanted to you could just `curl` that endpoint, `grep` the result for "DOWN" and send a push notification to your phone for each match using something like [Pushover]({% post_url 2015/2015-10-24-push-notifications-for-developers %}). 
 
 Here is an example HAProxy configuration for this setup (file: `/etc/haproxy/haproxy.cfg`): 
 

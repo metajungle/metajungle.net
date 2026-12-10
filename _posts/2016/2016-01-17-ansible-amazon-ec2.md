@@ -109,7 +109,7 @@ I can now run my existing playbooks against EC2:
 I've published the current version of the script as a [Gist][ref-gist]. 
 
 [ref-ansible]: http://ansible.com "Ansible"
-[ref-software-technology-2015]: http://metajungle.net/2015/12/software-technology-2015/#ansible "Software Technology (2015)"
+[ref-software-technology-2015]: {% post_url 2015/2015-12-28-software-technology-2015 %}#ansible "Software Technology (2015)"
 [ref-mysql]: https://www.mysql.com "MySQL"
 [ref-amazon-ec2]: https://aws.amazon.com/ec2/ "Amazon EC2"
 [ref-ansible-dynamic-inventory]: http://docs.ansible.com/ansible/intro_dynamic_inventory.html "Dynamic Inventories"
