@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- A 4x4 grid with a path from the start (dark green) to the target (burgundy) -->
+  <rect width="32" height="32" rx="5" fill="#f5f2e8"/>
+  <rect x="2" y="2" width="7" height="7" fill="#800020"/>
+  <rect x="9" y="2" width="7" height="7" fill="#90ee90"/>
+  <rect x="9" y="9" width="7" height="7" fill="#90ee90"/>
+  <rect x="9" y="16" width="7" height="7" fill="#90ee90"/>
+  <rect x="16" y="16" width="7" height="7" fill="#90ee90"/>
+  <rect x="23" y="16" width="7" height="7" fill="#90ee90"/>
+  <rect x="23" y="23" width="7" height="7" fill="#1e5631"/>
+  <path d="M2 9h28M2 16h28M2 23h28M9 2v28M16 2v28M23 2v28" stroke="#000" stroke-opacity=".16" stroke-width="1"/>
+</svg>

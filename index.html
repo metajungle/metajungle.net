@@ -34,8 +34,19 @@ layout: default
                 
             </header>
         
+            {% comment %}
+            Posts with an excerpt separator (<!--more-->) show only the text
+            above it, followed by a "Read more" link. Other posts are shown in full.
+            {% endcomment %}
+            {% if post.content contains site.excerpt_separator %}
+            {{ post.excerpt }}
+            <p class="read-more">
+                <a href="{{ post.url | prepend: site.baseurl }}">Read more &rarr;</a>
+            </p>
+            {% else %}
             {{ post.content }}
-        
+            {% endif %}
+
         </li>
         {% endfor %}
     </ul>

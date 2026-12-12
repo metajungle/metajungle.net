@@ -198,7 +198,12 @@
     > li {
         margin-bottom: $spacing-unit;
     }
-    
+
+    // `list-style` is inherited, so lists inside each post would lose their
+    // bullets too. Restore the default style used on individual post pages.
+    ul, ol {
+        list-style: revert;
+    }
 }
 
 .post-meta {
