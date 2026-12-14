@@ -15,8 +15,25 @@ I never found the time, but recently revisited the idea as a way to get more fam
 
 The app includes instructions for using it, and an overview of how A* search works.
 
-<iframe src="/static/apps/astar/" title="A* search visualization" loading="lazy"
+<iframe id="astar-app" src="/static/apps/astar/" title="A* search visualization" loading="lazy"
         style="width: 100%; height: 640px; border: 1px solid #e8e8e8; border-radius: 6px;"></iframe>
+<script>
+  // The post column is narrow, so the app uses its stacked layout, which is
+  // taller than the frame. Grow the frame to fit the app, so readers don't
+  // have to scroll inside it. (The app is on the same site, so its height can be read.)
+  (function () {
+    var frame = document.getElementById('astar-app');
+    frame.addEventListener('load', function () {
+      var doc = frame.contentDocument;
+      if (!doc) return;
+      var fit = function () {
+        frame.style.height = doc.documentElement.scrollHeight + 'px';
+      };
+      new ResizeObserver(fit).observe(doc.body);
+      fit();
+    });
+  })();
+</script>
 
 [Open the app in a full window](/static/apps/astar/)
 

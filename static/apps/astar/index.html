@@ -6,20 +6,20 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>A* Search</title>
-    <script type="module" crossorigin src="./assets/index-BJAnq14r.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-rMakSm64.css">
+    <script type="module" crossorigin src="./assets/index-DOj0-dh9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bif2Zfqt.css">
   </head>
   <body>
     <div class="app">
       <section class="panel help" aria-label="How to use">
         <p>
           <b>How to use:</b> click a cell to place the target <b>T</b>, then click another cell to place the
-          start <b>S</b>. A third click clears both and places a new target. Then find the cheapest path from
-          <b>S</b> to <b>T</b>, where moving into a cell costs that cell's weight. Switch on <b>Animate</b> to
-          watch the search explore cells step by step.
+          start <b>S</b>. A third click clears both and places a new target. Then press <b>Find your way</b> for
+          the cheapest path from <b>S</b> to <b>T</b>, where moving into a cell costs that cell's weight. Switch
+          on <b>Animate</b> to watch the search explore cells step by step.
         </p>
         <p class="shortcuts">
-          <b>Shortcuts:</b>
+          <b>Keyboard shortcuts:</b>
           <span class="shortcut"><kbd>F</kbd> find your way</span>
           <span class="shortcut"><kbd>G</kbd> generate terrain (random cell weights)</span>
           <span class="shortcut"><kbd>H</kbd> show / hide cell weights</span>
@@ -33,19 +33,25 @@
         <div class="buttons" id="buttons">
           <button type="button" id="find-button" disabled>Find your way</button>
           <button type="button" id="terrain-button">Generate terrain</button>
+          <button type="button" id="weights-button" class="toggle" aria-pressed="false">Show weights</button>
           <button type="button" id="animate-button" class="toggle" aria-pressed="false">Animate</button>
+          <button type="button" id="reset-button">Reset</button>
         </div>
       </main>
 
       <aside class="sidebar">
         <dl class="status">
           <dt>Algorithm</dt>
-          <dd><output id="algorithm-field" class="field"></output></dd>
-          <dd class="hint"><kbd>D</kbd> switch</dd>
+          <dd>
+            <div class="segmented" role="group" aria-label="Algorithm">
+              <button type="button" data-algorithm="astar" aria-pressed="true">A*</button>
+              <button type="button" data-algorithm="dijkstra" aria-pressed="false">Dijkstra</button>
+            </div>
+          </dd>
           <dt>Path cost</dt>
-          <dd class="wide"><output id="cost-field" class="field"></output></dd>
+          <dd><output id="cost-field" class="field"></output></dd>
           <dt>Cells explored</dt>
-          <dd class="wide"><output id="explored-field" class="field"></output></dd>
+          <dd><output id="explored-field" class="field"></output></dd>
         </dl>
 
         <article class="panel summary">
@@ -58,8 +64,8 @@
 
           <p>
             Every cell <span class="math">n</span> has a fixed step cost, <span class="math">cost(n)</span>: what
-            it costs to move into that cell. Here it is the cell's terrain weight (press <kbd>H</kbd> to show the
-            weights), or 1 everywhere before terrain is generated.
+            it costs to move into that cell. Here it is the cell's terrain weight (switch on <b>Show weights</b>
+            or press <kbd>H</kbd> to see them), or 1 everywhere before terrain is generated.
           </p>
 
           <p>For every cell <span class="math">n</span> it tracks:</p>
@@ -117,7 +123,8 @@
 
           <p>
             Dijkstra's algorithm is A* with <span class="math">h(n) = 0</span>. The heuristic steers A* towards the
-            target, so it evaluates far fewer cells. Press <kbd>D</kbd> to compare the two.
+            target, so it evaluates far fewer cells. Switch between <b>A*</b> and <b>Dijkstra</b> above (or press
+            <kbd>D</kbd>) to compare the two.
           </p>
         </article>
       </aside>
