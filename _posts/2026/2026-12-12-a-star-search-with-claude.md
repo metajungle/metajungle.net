@@ -30,6 +30,9 @@ The app includes instructions for using it, and an overview of how A* search wor
       var win = frame.contentWindow;
       var app = doc && doc.querySelector('.app');
       if (!app) return;
+      // Keep the app's rows at their natural height. By default they stretch to
+      // fill the frame, which would stop it shrinking when a section is collapsed.
+      app.style.alignContent = 'start';
       // The app's sections. On narrow screens the app moves the grid and buttons
       // out of .grid-area into the main layout, so include those as well.
       var sections = app.querySelectorAll(':scope > *, .grid-area > *');
