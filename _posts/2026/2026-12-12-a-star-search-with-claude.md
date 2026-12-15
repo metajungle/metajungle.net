@@ -19,17 +19,32 @@ The app includes instructions for using it, and an overview of how A* search wor
         style="width: 100%; height: 640px; border: 1px solid #e8e8e8; border-radius: 6px;"></iframe>
 <script>
   // The post column is narrow, so the app uses its stacked layout, which is
-  // taller than the frame. Grow the frame to fit the app, so readers don't
-  // have to scroll inside it. (The app is on the same site, so its height can be read.)
+  // taller than the frame. Size the frame to fit the app, so readers don't
+  // have to scroll inside it, and resize it when the app's sections change
+  // size (for example when its help is expanded or collapsed).
+  // The app is on the same site, so the page can measure it.
   (function () {
     var frame = document.getElementById('astar-app');
     frame.addEventListener('load', function () {
       var doc = frame.contentDocument;
-      if (!doc) return;
+      var win = frame.contentWindow;
+      var app = doc && doc.querySelector('.app');
+      if (!app) return;
+      // The app's sections. On narrow screens the app moves the grid and buttons
+      // out of .grid-area into the main layout, so include those as well.
+      var sections = app.querySelectorAll(':scope > *, .grid-area > *');
       var fit = function () {
-        frame.style.height = doc.documentElement.scrollHeight + 'px';
+        // Measure the content itself: the app always fills the frame,
+        // so its own height would never let the frame shrink.
+        var bottom = 0;
+        sections.forEach(function (el) {
+          bottom = Math.max(bottom, el.getBoundingClientRect().bottom);
+        });
+        var padding = parseFloat(win.getComputedStyle(app).paddingBottom) || 0;
+        frame.style.height = Math.ceil(bottom + win.scrollY + padding) + 'px';
       };
-      new ResizeObserver(fit).observe(doc.body);
+      var observer = new ResizeObserver(fit);
+      sections.forEach(function (el) { observer.observe(el); });
       fit();
     });
   })();

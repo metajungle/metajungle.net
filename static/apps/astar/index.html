@@ -6,40 +6,156 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>A* Search</title>
-    <script type="module" crossorigin src="./assets/index-DOj0-dh9.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bif2Zfqt.css">
+    <script type="module" crossorigin src="./assets/index-BvSbK-HT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DLitnL-E.css">
   </head>
   <body>
     <div class="app">
-      <section class="panel help" aria-label="How to use">
+      <!-- Only the title and first paragraph show until clicked or tapped -->
+      <details class="panel expandable summary">
+        <summary>
+          <span class="summary-text">
+            <h1>A* path finding</h1>
+            A* finds the cheapest path from a start cell to a target cell. It combines the exact cost travelled
+            so far with an estimate of the cost still to go.
+            <span class="summary-hint"></span>
+          </span>
+        </summary>
+
         <p>
-          <b>How to use:</b> click a cell to place the target <b>T</b>, then click another cell to place the
-          start <b>S</b>. A third click clears both and places a new target. Then press <b>Find your way</b> for
-          the cheapest path from <b>S</b> to <b>T</b>, where moving into a cell costs that cell's weight. Switch
-          on <b>Animate</b> to watch the search explore cells step by step.
+          Every cell <span class="math">n</span> has a fixed step cost, <span class="math">cost(n)</span>: what
+          it costs to move into that cell. Here it is the cell's terrain weight (switch on <b>Show weights</b>
+          or press <kbd>H</kbd> to see them), or 1 everywhere before terrain is generated.
+        </p>
+
+        <p>For every cell <span class="math">n</span> it tracks:</p>
+        <ul>
+          <li>
+            <span class="math">g(n)</span>: the cost of the cheapest known path from the start to
+            <span class="math">n</span>.
+          </li>
+          <li>
+            <span class="math">h(n)</span>: a heuristic estimate of the cost from <span class="math">n</span> to
+            the target. Here it is the Manhattan distance, <span class="math">|Δrow| + |Δcolumn|</span>.
+          </li>
+          <li>
+            <span class="math">f(n) = g(n) + h(n)</span>: the estimated total cost of a path through
+            <span class="math">n</span>.
+          </li>
+        </ul>
+
+        <h2>The algorithm</h2>
+        <ol>
+          <li>Put the start cell in the open set with <span class="math">g = 0</span>.</li>
+          <li>
+            Take the cell <span class="math">n</span> with the lowest <span class="math">f</span> out of the open
+            set.
+          </li>
+          <li>
+            If it is the target, follow the parent links back from the target to the start, then reverse that
+            list: that is the path.
+          </li>
+          <li>
+            Otherwise, for each neighbour <span class="math">m</span>, compute
+            <span class="math">g(m) = g(n) + cost(m)</span>, the cost of reaching <span class="math">m</span> by
+            way of <span class="math">n</span>. If that is cheaper than any path found before, set
+            <span class="math">parent(m) = n</span> and add or update <span class="math">m</span> in the open set.
+          </li>
+          <li>Repeat from step 2. If the open set runs empty, there is no path.</li>
+        </ol>
+
+        <p>
+          <b>Parent links:</b> each cell stores only one parent, the cell it is cheapest to arrive from so far.
+          Whenever a cheaper way into a cell is found, its parent is overwritten. The links therefore form a tree
+          rooted at the start, and walking up it from any cell gives the cheapest known path to that cell. (A hash
+          map from cell to parent, often called <span class="math">cameFrom</span>, is the usual general-purpose
+          choice. On a grid a flat array indexed by <span class="math">row × columns + column</span> is common,
+          since it is faster; this app uses one. Some implementations keep a parent pointer in each node object
+          instead.)
+        </p>
+
+        <h2>Why it works</h2>
+        <p>
+          As long as <span class="math">h</span> never overestimates the real remaining cost (it is
+          <i>admissible</i>), the first time A* takes the target out of the open set, its path is guaranteed to
+          be the cheapest. Every terrain cell costs at least 1, so the Manhattan distance never overestimates.
+        </p>
+
+        <p>
+          Dijkstra's algorithm is A* with <span class="math">h(n) = 0</span>. The heuristic steers A* towards the
+          target, so it evaluates far fewer cells. Switch between <b>A*</b> and <b>Dijkstra</b> (or press
+          <kbd>D</kbd>) to compare the two.
+        </p>
+      </details>
+
+      <!-- Only the summary line shows until clicked or tapped; <details> also opens with Enter or
+           Space when focused. The paragraphs below continue the summary line rather than repeat it. -->
+      <details class="panel expandable help">
+        <summary>
+          <span class="summary-text">
+            <b>How to use:</b> click a cell to place the target <b>T</b>, click another cell to place the start
+            <b>S</b>, then press <b>Find path</b>.
+            <span class="summary-hint"></span>
+          </span>
+        </summary>
+        <p>
+          A third click on the grid clears both and places a new target. <b>Find path</b> shows the cheapest path
+          from <b>S</b> to <b>T</b>, where moving into a cell costs that cell's weight. Or press
+          <b>Step</b> repeatedly to go through the search one cell at a time: each step takes the cell with the
+          lowest <span class="math">f</span> out of the open set (orange ring), shows the cheapest known path to
+          it (light green) and evaluates its neighbours (dark green).
         </p>
         <p class="shortcuts">
           <b>Keyboard shortcuts:</b>
-          <span class="shortcut"><kbd>F</kbd> find your way</span>
+          <span class="shortcut"><kbd>F</kbd> find path</span>
+          <span class="shortcut"><kbd>S</kbd> step</span>
           <span class="shortcut"><kbd>G</kbd> generate terrain (random cell weights)</span>
           <span class="shortcut"><kbd>H</kbd> show / hide cell weights</span>
           <span class="shortcut"><kbd>D</kbd> switch between A* and Dijkstra</span>
           <span class="shortcut"><kbd>R</kbd> reset the grid</span>
         </p>
-      </section>
+      </details>
 
       <main class="grid-area" id="grid-area">
-        <canvas id="grid" aria-label="Search grid: click cells to place the target and the start"></canvas>
+        <div class="grid-frame">
+          <canvas id="grid" aria-label="Search grid: click cells to place the target and the start"></canvas>
+        </div>
         <div class="buttons" id="buttons">
-          <button type="button" id="find-button" disabled>Find your way</button>
+          <button type="button" id="find-button" disabled>Find path</button>
+          <button type="button" id="step-button" disabled>Step</button>
           <button type="button" id="terrain-button">Generate terrain</button>
           <button type="button" id="weights-button" class="toggle" aria-pressed="false">Show weights</button>
-          <button type="button" id="animate-button" class="toggle" aria-pressed="false">Animate</button>
           <button type="button" id="reset-button">Reset</button>
         </div>
       </main>
 
       <aside class="sidebar">
+        <section class="open-set" aria-labelledby="open-set-title">
+          <div class="open-set-header">
+            <span id="open-set-title">Open set</span>
+            <span id="open-set-count" class="muted"></span>
+          </div>
+          <div class="open-set-scroll" id="open-set-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col" title="Column, counted from 0 at the left">x</th>
+                  <th scope="col" title="Row, counted from 0 at the top">y</th>
+                  <th scope="col" title="f = g + h, the estimated total cost">f</th>
+                  <th scope="col" title="The cost of the cheapest known path from the start">g</th>
+                  <th scope="col" title="The estimated cost still to go">h</th>
+                </tr>
+              </thead>
+              <tbody id="open-set-body"></tbody>
+            </table>
+            <p class="open-set-empty muted" id="open-set-empty"></p>
+          </div>
+          <p class="open-set-note muted">
+            Lowest <span class="math">f</span> first; ties go to lower <span class="math">h</span>, then the newest.
+            The top row is taken next. Point at or tap a row to ring its cell; x and y count from 0 at the top left.
+          </p>
+        </section>
+
         <dl class="status">
           <dt>Algorithm</dt>
           <dd>
@@ -53,80 +169,6 @@
           <dt>Cells explored</dt>
           <dd><output id="explored-field" class="field"></output></dd>
         </dl>
-
-        <article class="panel summary">
-          <h1>A* path finding</h1>
-
-          <p>
-            A* finds the cheapest path from a start cell to a target cell. It combines the exact cost travelled
-            so far with an estimate of the cost still to go.
-          </p>
-
-          <p>
-            Every cell <span class="math">n</span> has a fixed step cost, <span class="math">cost(n)</span>: what
-            it costs to move into that cell. Here it is the cell's terrain weight (switch on <b>Show weights</b>
-            or press <kbd>H</kbd> to see them), or 1 everywhere before terrain is generated.
-          </p>
-
-          <p>For every cell <span class="math">n</span> it tracks:</p>
-          <ul>
-            <li>
-              <span class="math">g(n)</span>: the cost of the cheapest known path from the start to
-              <span class="math">n</span>.
-            </li>
-            <li>
-              <span class="math">h(n)</span>: a heuristic estimate of the cost from <span class="math">n</span> to
-              the target. Here it is the Manhattan distance, <span class="math">|Δrow| + |Δcolumn|</span>.
-            </li>
-            <li>
-              <span class="math">f(n) = g(n) + h(n)</span>: the estimated total cost of a path through
-              <span class="math">n</span>.
-            </li>
-          </ul>
-
-          <h2>The algorithm</h2>
-          <ol>
-            <li>Put the start cell in the open set with <span class="math">g = 0</span>.</li>
-            <li>
-              Take the cell <span class="math">n</span> with the lowest <span class="math">f</span> out of the open
-              set.
-            </li>
-            <li>
-              If it is the target, follow the parent links back from the target to the start, then reverse that
-              list: that is the path.
-            </li>
-            <li>
-              Otherwise, for each neighbour <span class="math">m</span>, compute
-              <span class="math">g(m) = g(n) + cost(m)</span>, the cost of reaching <span class="math">m</span> by
-              way of <span class="math">n</span>. If that is cheaper than any path found before, set
-              <span class="math">parent(m) = n</span> and add or update <span class="math">m</span> in the open set.
-            </li>
-            <li>Repeat from step 2. If the open set runs empty, there is no path.</li>
-          </ol>
-
-          <p>
-            <b>Parent links:</b> each cell stores only one parent, the cell it is cheapest to arrive from so far.
-            Whenever a cheaper way into a cell is found, its parent is overwritten. The links therefore form a tree
-            rooted at the start, and walking up it from any cell gives the cheapest known path to that cell. (A hash
-            map from cell to parent, often called <span class="math">cameFrom</span>, is the usual general-purpose
-            choice. On a grid a flat array indexed by <span class="math">row × columns + column</span> is common,
-            since it is faster; this app uses one. Some implementations keep a parent pointer in each node object
-            instead.)
-          </p>
-
-          <h2>Why it works</h2>
-          <p>
-            As long as <span class="math">h</span> never overestimates the real remaining cost (it is
-            <i>admissible</i>), the first time A* takes the target out of the open set, its path is guaranteed to
-            be the cheapest. Every terrain cell costs at least 1, so the Manhattan distance never overestimates.
-          </p>
-
-          <p>
-            Dijkstra's algorithm is A* with <span class="math">h(n) = 0</span>. The heuristic steers A* towards the
-            target, so it evaluates far fewer cells. Switch between <b>A*</b> and <b>Dijkstra</b> above (or press
-            <kbd>D</kbd>) to compare the two.
-          </p>
-        </article>
       </aside>
     </div>
   </body>
